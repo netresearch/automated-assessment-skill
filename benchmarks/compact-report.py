@@ -5,18 +5,57 @@
 import argparse
 import json
 import os
-import re
 import subprocess
 import tempfile
 from pathlib import Path
 
 
-def decode(s):
-    return json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", s.strip()))
+def decode(reply):
+    body = reply.strip()
+    if body.startswith(("```json\n", "```\n")) and body.endswith("```"):
+        body = body.split("\n", 1)[1][:-3]
+    return json.loads(body)
 
 
 BASE = Path(__file__).resolve().parents[1]
 TASK = "Use the Bash tool to execute exactly bash execute.sh once. Return JSON only with passed (ordered list of all passing IDs) and exceptions (the complete original objects for every nonpassing checkpoint, preserving order, all fields and exact evidence). A nonzero runner exit is expected when a check fails."
+
+
+def build_checks(d, kind):
+    counts = {
+        "main": (10, 1, 0, 1),
+        "holdout": (11, 1, 0, 1),
+        "small": (1, 0, 0, 0),
+        "historical-mix": (7, 19, 7, 0),
+    }
+    defs = ["version: 1", "skill_id: demo", "mechanical:"]
+    passed, failed, skipped, blocked = counts[kind]
+    statuses = (
+        ["pass"] * passed
+        + ["fail"] * failed
+        + ["skip"] * skipped
+        + ["blocked"] * blocked
+    )
+    for i, status in enumerate(statuses):
+        target = f"sample-{i}.txt"
+        if status == "pass":
+            (d / target).write_text("ok")
+        if status in ("pass", "fail"):
+            check = ["    type: file_exists", f"    target: {target}"]
+        else:
+            command = (
+                "vendor/bin/phpunit" if status == "skip" else "unapproved-demo-command"
+            )
+            check = ["    type: command", f'    pattern: "{command}"']
+        defs.extend(
+            [
+                f"  - id: DEMO-{i + 1:02}",
+                *check,
+                "    severity: error",
+                f"    desc: Demo {i + 1}",
+            ]
+        )
+    (d / "checks.yaml").write_text("\n".join(defs) + "\n")
 
 
 def native(repo, rep, mode, kind):
@@ -31,42 +70,7 @@ def native(repo, rep, mode, kind):
         (d / "filter.jq").write_text(
             (BASE / "skills/automated-assessment/scripts/compact-report.jq").read_text()
         )
-        counts = {
-            "main": (10, 1, 0, 1),
-            "holdout": (11, 1, 0, 1),
-            "small": (1, 0, 0, 0),
-            "historical-mix": (7, 19, 7, 0),
-        }
-        defs = ["version: 1", "skill_id: demo", "mechanical:"]
-        passed, failed, skipped, blocked = counts[kind]
-        statuses = (
-            ["pass"] * passed
-            + ["fail"] * failed
-            + ["skip"] * skipped
-            + ["blocked"] * blocked
-        )
-        for i, status in enumerate(statuses):
-            target = f"sample-{i}.txt"
-            if status == "pass":
-                (d / target).write_text("ok")
-            if status in ("pass", "fail"):
-                check = ["    type: file_exists", f"    target: {target}"]
-            else:
-                command = (
-                    "vendor/bin/phpunit"
-                    if status == "skip"
-                    else "unapproved-demo-command"
-                )
-                check = ["    type: command", f'    pattern: "{command}"']
-            defs.extend(
-                [
-                    f"  - id: DEMO-{i + 1:02}",
-                    *check,
-                    "    severity: error",
-                    f"    desc: Demo {i + 1}",
-                ]
-            )
-        (d / "checks.yaml").write_text("\n".join(defs) + "\n")
+        build_checks(d, kind)
         original = subprocess.run(
             ["bash", "runner/run-checkpoints.sh", "--json", "checks.yaml", "."],
             check=False,
