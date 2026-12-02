@@ -83,23 +83,9 @@ ${CLAUDE_SKILL_DIR}/scripts/run-checkpoints.sh <checkpoint-file.yaml> <project-r
 
 This runs all `file_exists`, `contains`, `regex`, etc. checks without any LLM involvement.
 
-For a first read of a mechanical report, group passing IDs and read each
-failure, skip and blocked check with its original evidence. Save the raw report
-once. This keeps individual passing evidence available from the same run.
-
-```bash
-report=$(mktemp) || exit 1
-status=0
-"$CLAUDE_SKILL_DIR/scripts/run-checkpoints.sh" --json "$checks" "$project" >"$report" || status=$?
-printf 'Full checkpoint report: %s\n' "$report" >&2
-jq -ec -f "$CLAUDE_SKILL_DIR/scripts/compact-report.jq" "$report" || exit 2
-exit "$status"
-```
-
-The compact view carries the full header, ordered `passed_ids`, and complete
-`exceptions` records in source order. A precondition skip keeps its reason.
-For a detail request, use `jq --arg id "$id" '.checkpoints[] | select(.id == $id)' "$report"`
-on the saved file. Remove the temporary report when the assessment is complete.
+For large reports, save the runner's `--json` output and preserve its exit status.
+`jq -f "$CLAUDE_SKILL_DIR/scripts/compact-report.jq" "$report"` lists passing
+IDs and complete exceptions. Read individual evidence from the saved report.
 
 ### Step 4: Run Domain Agents (Tier 2)
 
