@@ -116,6 +116,8 @@ for a machine-readable report. Each result line carries the checkpoint id, its
 the check's `desc` is what tells you where to look. A `blocked` line means the
 runner refused the command and the check never ran.
 
+For an initial review, use the [compact report view](references/checkpoint-workflow.md#step-3-run-scripted-checks-tier-1) to list passing IDs and retain full evidence for every other outcome.
+
 ## Checkpoint Types
 
 **Mechanical:** `file_exists`, `file_not_exists`, `contains`, `not_contains`, `regex`, `json_path`, `gh_api`, `command`. **LLM:** `llm_review` (grouped by domain). See `references/checkpoints-schema.md`.
