@@ -46,3 +46,31 @@ Helper skill for creating new checkpoint definitions in other skill repos.
   exception records. The saved JSON supplies individual passing evidence.
   The [native benchmark](../benchmarks/compact-report.py) compares reading
   these two preselected JSON views and the follow-up calls each requires.
+
+### Why the compact view emits one passing ID per line
+
+**Status** Accepted in [PR #161](https://github.com/netresearch/automated-assessment-skill/pull/161).
+
+An earlier candidate put all passing IDs on one line. In two large, pass-heavy
+fixtures replayed twice, the full JSON yielded four exact final answers in four
+attempts and the single-line view yielded three. The saved tool result for
+the missed answer contained all 367 passing IDs in order and all ten complete
+exception records. The final answer itself was not retained, so the specific
+mismatch and its cause are unknown. All four subsequent diagnostic repeats
+matched exactly.
+
+The shipped view keeps one passing ID per line. In the original comparison
+against full JSON, both views produced six exact answers in six attempts,
+including a held-out fixture with seven ID prefixes. Fresh input plus output
+across those attempts was 316,375 tokens for full JSON and 193,551 for the
+shipped view. These trials measured preselected views and follow-up calls.
+They did not pair the two compact layouts directly.
+[Trial results](https://github.com/netresearch/automated-assessment-skill/pull/161)
+and [benchmark](../benchmarks/compact-report.py).
+
+Revisit if a report consumer needs all passing IDs in a single line, or if a
+change in how a model tool displays long lines affects a documented report
+task. Compare the candidate directly with the shipped layout on held-out
+large reports and retain each delivered tool result and final answer. Adopt
+the candidate for that use case if it reproduces every passing ID in order
+and every complete exception at lower total cost including follow-up reads.
