@@ -83,6 +83,10 @@ ${CLAUDE_SKILL_DIR}/scripts/run-checkpoints.sh <checkpoint-file.yaml> <project-r
 
 This runs all `file_exists`, `contains`, `regex`, etc. checks without any LLM involvement.
 
+For large reports, save the runner's `--json` output and preserve its exit status.
+`jq -f "$CLAUDE_SKILL_DIR/scripts/compact-report.jq" "$report"` lists passing
+IDs and complete exceptions. Read individual evidence from the saved report.
+
 ### Step 4: Run Domain Agents (Tier 2)
 
 Where the task or project declares a formal/model-based guarantee, include its

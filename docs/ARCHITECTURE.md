@@ -41,3 +41,8 @@ Helper skill for creating new checkpoint definitions in other skill repos.
 - **Two-tier verification**: Mechanical checks catch deterministic issues; LLM reviews handle subjective quality assessments.
 - **Preconditions**: Each checkpoint file can declare conditions to skip irrelevant skills (e.g., PHP-only checks skip Node projects).
 - **Domain batching**: LLM reviews are grouped by domain to reduce context switching and improve review quality.
+- **Optional view of saved JSON reports.** For large reports with many passing
+  checks, callers can choose a compact view that retains passing IDs and full
+  exception records. The saved JSON supplies individual passing evidence.
+  The [native benchmark](../benchmarks/compact-report.py) compares reading
+  these two preselected JSON views and the follow-up calls each requires.
