@@ -133,6 +133,7 @@ def score(expected, answer, directory, mode, tool_results):
         "visible_prefix_in_tool_result": bool(shown)
         and any(shown[:192] in item for item in payloads),
     }
+    report_error = None
     try:
         raw = json.loads(raw_file.read_text())
         visible = json.loads(shown)
@@ -149,11 +150,12 @@ def score(expected, answer, directory, mode, tool_results):
         evidence["selected_view_matches"] = visible == (
             raw if mode == "full" else compact
         )
-    except (FileNotFoundError, KeyError, TypeError, ValueError):
-        pass
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        report_error = type(error).__name__
     return {
         "correct": answer == expected and all(evidence.values()),
         "answer_exact": answer == expected,
+        "report_error": report_error,
         "run_evidence": evidence,
         "runner_calls": len(statuses),
         "runner_stdout_chars": len(shown.encode("utf-8")),

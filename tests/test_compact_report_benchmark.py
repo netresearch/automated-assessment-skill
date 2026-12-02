@@ -81,6 +81,8 @@ class TrialEvidenceTest(unittest.TestCase):
                 for rep in range(4)
             ]
         self.assertTrue(valid["correct"])
+        self.assertIsNone(valid["report_error"])
+        self.assertEqual(empty["report_error"], "FileNotFoundError")
         for row in (empty, stale, undelivered):
             self.assertTrue(row["answer_exact"])
             self.assertFalse(row["correct"])
