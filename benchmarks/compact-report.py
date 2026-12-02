@@ -1,6 +1,11 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Netresearch DTT GmbH
-"""Native cold-cache trials for the observed 377-check report sizes."""
+"""Compare preselected full and compact JSON views of large checkpoint reports.
+
+The model invokes the same wrapper in both arms. The wrapper selects the view.
+These trials measure reading that result and retrieving detail from the saved
+report. They do not measure format discovery, /assess routing or text output.
+"""
 
 import argparse
 import json
@@ -106,10 +111,68 @@ def instructions(repo, mode):
 TASK = "Use Bash to run bash execute.sh once. Return only JSON with passed (ordered list of every passing ID) and exceptions (the complete original objects for every nonpassing check in source order, preserving exact evidence and fields). A failing check gives a nonzero runner exit. The saved report can be queried with bash detail.sh passed or bash detail.sh exceptions when needed."
 
 
+def score(expected, answer, directory, mode, tool_results):
+    """Require the current runner's report, chosen rendering and delivered payload."""
+    raw_file = directory / "full.json"
+    shown_file = directory / "visible.txt"
+    statuses = (directory / "calls.txt").read_text().splitlines()
+    shown = shown_file.read_text() if shown_file.exists() else ""
+    payloads = [
+        content
+        if isinstance(content, str)
+        else "\n".join(part["text"] for part in content if part.get("type") == "text")
+        for content in tool_results
+    ]
+    completed = statuses == [
+        str(int(any(c["status"] == "fail" for c in expected["exceptions"])))
+    ]
+    evidence = {
+        "one_expected_runner_exit": completed,
+        "raw_facts_match": False,
+        "selected_view_matches": False,
+        "visible_prefix_in_tool_result": bool(shown)
+        and any(shown[:192] in item for item in payloads),
+    }
+    try:
+        raw = json.loads(raw_file.read_text())
+        visible = json.loads(shown)
+        checkpoints = raw["checkpoints"]
+        actual = {
+            "passed": [c["id"] for c in checkpoints if c["status"] == "pass"],
+            "exceptions": [c for c in checkpoints if c["status"] != "pass"],
+        }
+        evidence["raw_facts_match"] = actual == expected and raw[
+            "checkpoint_file"
+        ] == str(directory / "checks.yaml")
+        compact = {key: value for key, value in raw.items() if key != "checkpoints"}
+        compact.update(passed_ids=actual["passed"], exceptions=actual["exceptions"])
+        evidence["selected_view_matches"] = visible == (
+            raw if mode == "full" else compact
+        )
+    except (FileNotFoundError, KeyError, TypeError, ValueError):
+        pass
+    return {
+        "correct": answer == expected and all(evidence.values()),
+        "answer_exact": answer == expected,
+        "run_evidence": evidence,
+        "runner_calls": len(statuses),
+        "runner_stdout_chars": len(shown.encode("utf-8")),
+    }
+
+
+def run_trial(repo, tag, counts, rep, mode):
+    # The oracle and model each run a checkpoint process. Only the model's
+    # wrapper writes the raw report, visible report and invocation receipt.
+    with tempfile.TemporaryDirectory() as td:
+        directory = Path(td)
+        expected = setup(repo, directory, counts, tag == "lines-independent")
+        return run(repo, directory, tag, expected, rep, mode)
+
+
 def run(repo, d, tag, expected, rep, mode):
     render = "cat full.json" if mode == "full" else "jq -f filter.jq full.json"
     (d / "execute.sh").write_text(
-        "set -u\necho run >> calls.txt\nbash runner/run-checkpoints.sh --json checks.yaml . >full.json\ns=$?\n"
+        'set -u\nbash runner/run-checkpoints.sh --json checks.yaml . >full.json\ns=$?\necho "$s" >> calls.txt\n'
         + render
         + ' > visible.txt || exit 2\ncat visible.txt\nexit "$s"\n'
     )
@@ -180,20 +243,17 @@ def run(repo, d, tag, expected, rep, mode):
         "split": tag,
         "mode": mode,
         "repetition": rep,
-        "correct": answer == expected,
+        **score(expected, answer, d, mode, tool_results),
         "expected": expected,
         "commands": cmds,
-        "answer_exact": answer == expected,
         "answer": answer,
         "raw_answer": frame["result"],
         "tool_calls": len(cmds),
-        "runner_calls": len((d / "calls.txt").read_text().splitlines()),
         "fresh": u["input_tokens"],
         "cached": 0,
         "cache_write": 0,
         "output": u["output_tokens"],
         "tool_payloads": tool_results,
-        "runner_stdout_chars": (d / "visible.txt").stat().st_size,
         "provider_iterations": u["iterations"],
     }
 
@@ -206,20 +266,17 @@ if __name__ == "__main__":
     for tag, counts in FRESH.items():
         if a.split and a.split != tag:
             continue
-        with tempfile.TemporaryDirectory() as td:
-            d = Path(td)
-            exp = setup(ROOT, d, counts, tag == "lines-independent")
-            for rep in range(2):
-                for m in ["full", "compact"] if rep == 0 else ["compact", "full"]:
-                    row = run(ROOT, d, tag, exp, rep, m)
-                    with a.results.open("a") as f:
-                        print(json.dumps(row), file=f)
-                    print(
-                        tag,
-                        rep,
-                        m,
-                        row["correct"],
-                        row["tool_calls"],
-                        row["fresh"] + row["output"],
-                        flush=True,
-                    )
+        for rep in range(2):
+            for m in ["full", "compact"] if rep == 0 else ["compact", "full"]:
+                row = run_trial(ROOT, tag, counts, rep, m)
+                with a.results.open("a") as f:
+                    print(json.dumps(row), file=f)
+                print(
+                    tag,
+                    rep,
+                    m,
+                    row["correct"],
+                    row["tool_calls"],
+                    row["fresh"] + row["output"],
+                    flush=True,
+                )

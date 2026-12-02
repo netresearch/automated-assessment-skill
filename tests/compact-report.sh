@@ -19,3 +19,4 @@ jq -en --argjson source "$report" --argjson compact "$compact" '
 skip='{"checkpoint_file":"demo.yaml","skill_id":"demo","status":"skipped","reason":"missing precondition"}'
 [[ "$(jq -ec -f "$filter" <<<"$skip")" == "$skip" ]]
 jq -ec -f "$filter" <<<'{"checkpoints":[]}' | jq -e '.passed_ids == [] and .exceptions == []' >/dev/null
+python3 "$(dirname "$0")/test_compact_report_benchmark.py"
