@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Automated Assessment Skill
 
@@ -24,7 +24,7 @@ This skill enforces **systematic verification** through:
 
 ### Marketplace (Recommended)
 
-Add the [Netresearch marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
+Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
 
 ```bash
 # Claude Code
@@ -246,6 +246,4 @@ This project uses split licensing:
 
 See the individual license files for full terms.
 
----
-
-> **Netresearch DTT GmbH** - [netresearch.de](https://www.netresearch.de/)
+Copyright (c) 2025-2026 [Lufox Digital GmbH](https://www.lufox.de/)

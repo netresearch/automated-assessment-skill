@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # AGENTS.md
 
@@ -75,4 +75,4 @@ bash scripts/verify-harness.sh --format=text --status
 - **Licensing**: MIT (code) + CC-BY-SA-4.0 (content)
 - **Checkpoint IDs**: `{PREFIX}-{NUMBER}` (SR- for skill-repo, GH- for github-project, DC- for dependency-compatibility, PP- for pre-push, etc.)
 - **Severity levels**: `error` (blocks release), `warning` (recommendation), `info` (optional)
-- **Entity name**: "Netresearch DTT GmbH" in all metadata and license files
+- **Entity name**: "Lufox Digital GmbH" in all metadata and license files

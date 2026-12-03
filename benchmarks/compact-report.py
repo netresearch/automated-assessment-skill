@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Compare preselected full and compact JSON views of large checkpoint reports.
 
 The model invokes the same wrapper in both arms. The wrapper selects the view.
