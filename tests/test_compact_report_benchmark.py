@@ -10,11 +10,18 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location(
-    "benchmark", ROOT / "benchmarks/compact-report.py"
-)
-benchmark = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(benchmark)
+
+
+def load_benchmark(path):
+    spec = importlib.util.spec_from_file_location("benchmark", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load benchmark module from {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+benchmark = load_benchmark(ROOT / "benchmarks/compact-report.py")
 
 
 class TrialEvidenceTest(unittest.TestCase):
@@ -89,6 +96,13 @@ class TrialEvidenceTest(unittest.TestCase):
         self.assertEqual((empty["runner_calls"], empty["runner_stdout_chars"]), (0, 0))
         self.assertFalse(stale["run_evidence"]["raw_facts_match"])
         self.assertFalse(undelivered["run_evidence"]["visible_prefix_in_tool_result"])
+
+
+class LoadBenchmarkTest(unittest.TestCase):
+    def test_a_path_without_a_python_loader_raises_import_error(self):
+        path = ROOT / "benchmarks/compact-report.txt"
+        with self.assertRaisesRegex(ImportError, "compact-report.txt"):
+            load_benchmark(path)
 
 
 if __name__ == "__main__":
