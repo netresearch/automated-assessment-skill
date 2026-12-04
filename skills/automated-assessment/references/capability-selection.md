@@ -83,7 +83,7 @@ description that lacked them, and only their position varied; here they were
 already in the tail and were moved, so the arms ask whether the front position
 is worth more than the tail. The rule declared before the trials was to change
 the description only at p ≤ 0.05, so it stays as it is. Discussion in
-[automated-assessment-skill#79](https://github.com/netresearch/automated-assessment-skill/issues/79).
+[automated-assessment-skill#79](https://github.com/lufox-digital/automated-assessment-skill/issues/79).
 
 This repository has no instrument that measures selection: `evals/eval_queries.json`
 is labelled data, and CI only validates its structure. A description change
@@ -93,4 +93,4 @@ aimed at this gap is measured in `netresearch/agent-system-evals`
 Evidence: `tasks/open/typo3-extension-review/RESULTS.md` and
 `tasks/open/typo3-release-prep/RESULTS.md` in `netresearch/agent-system-evals`;
 the position experiment is
-[agent-system-evals#111](https://github.com/netresearch/agent-system-evals/pull/111).
+[agent-system-evals#111](https://github.com/lufox-digital/agent-system-evals/pull/111).

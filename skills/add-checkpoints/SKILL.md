@@ -7,7 +7,7 @@ license: "(MIT AND CC-BY-SA-4.0). See LICENSE-MIT and LICENSE-CC-BY-SA-4.0"
 metadata:
   author: Lufox Digital GmbH
   version: "2.20.1"
-  repository: https://github.com/netresearch/automated-assessment-skill
+  repository: https://github.com/lufox-digital/automated-assessment-skill
 ---
 
 # Add Checkpoints to a Skill
