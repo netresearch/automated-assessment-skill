@@ -28,7 +28,7 @@ Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketp
 
 ```bash
 # Claude Code
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install automated-assessment@netresearch-claude-code-marketplace
 ```
 
@@ -211,7 +211,7 @@ code. See `references/checkpoints-schema.md` → "Outcomes".
 
 ## Governance and policies
 
-This repository follows the organisation-wide policies of `netresearch`:
+This repository follows the organisation-wide policies of `lufox-digital`:
 
 - [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): roles, how changes are decided and disputes resolved, and who controls access to sensitive resources.
 - [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): the maintenance work planned and excluded for the coming year.

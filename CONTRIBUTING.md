@@ -3,7 +3,7 @@
 
 # Contributing
 
-Contributions follow the [contribution guide of the `netresearch` organisation](https://github.com/lufox-digital/.github/blob/main/CONTRIBUTING.md): signed commits with a DCO sign-off, Conventional Commit messages, and pull requests against `main`.
+Contributions follow the [contribution guide of the `lufox-digital` organisation](https://github.com/lufox-digital/.github/blob/main/CONTRIBUTING.md): signed commits with a DCO sign-off, Conventional Commit messages, and pull requests against `main`.
 
 ## Checks on pull requests
 
