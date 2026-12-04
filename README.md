@@ -3,10 +3,10 @@
 
 # Automated Assessment Skill
 
-[![CI](https://github.com/netresearch/automated-assessment-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/netresearch/automated-assessment-skill/actions/workflows/ci.yml)
+[![CI](https://github.com/lufox-digital/automated-assessment-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/automated-assessment-skill/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20CC--BY--SA--4.0-blue.svg)](#license)
 
-Systematic project assessment against all Netresearch skills with checkpoint-based verification - by Netresearch.
+Systematic project assessment against all Lufox skills with checkpoint-based verification - by Lufox.
 
 ## Why This Skill Exists
 
@@ -24,7 +24,7 @@ This skill enforces **systematic verification** through:
 
 ### Marketplace (Recommended)
 
-Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
+Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketplace) once, then browse and install skills:
 
 ```bash
 # Claude Code
@@ -38,7 +38,7 @@ Since Claude Code 2.1.157 a plugin directory under your personal skills director
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/automated-assessment-skill.git \
+git clone https://github.com/lufox-digital/automated-assessment-skill.git \
   ~/.claude/skills/automated-assessment
 ```
 
@@ -49,18 +49,18 @@ It loads as `automated-assessment@skills-dir` on the next session. Update with `
 Install with any [Agent Skills](https://agentskills.io)-compatible agent:
 
 ```bash
-npx skills add https://github.com/netresearch/automated-assessment-skill --skill automated-assessment
-npx skills add https://github.com/netresearch/automated-assessment-skill --skill add-checkpoints
+npx skills add https://github.com/lufox-digital/automated-assessment-skill --skill automated-assessment
+npx skills add https://github.com/lufox-digital/automated-assessment-skill --skill add-checkpoints
 ```
 
 ### Download Release
 
-Download the [latest release](https://github.com/netresearch/automated-assessment-skill/releases/latest) and extract to your agent's skills directory.
+Download the [latest release](https://github.com/lufox-digital/automated-assessment-skill/releases/latest) and extract to your agent's skills directory.
 
 ### Git Clone
 
 ```bash
-git clone https://github.com/netresearch/automated-assessment-skill.git
+git clone https://github.com/lufox-digital/automated-assessment-skill.git
 ```
 
 ### Composer (PHP Projects)
@@ -69,7 +69,7 @@ git clone https://github.com/netresearch/automated-assessment-skill.git
 composer require netresearch/automated-assessment-skill
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin).
+Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 
 ### npm (Node Projects)
 
@@ -79,7 +79,7 @@ npm install --save-dev \
   github:netresearch/automated-assessment-skill
 ```
 
-Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
+Requires [@netresearch/agent-skill-coordinator](https://github.com/lufox-digital/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
 
 ```json
 {
@@ -213,11 +213,11 @@ code. See `references/checkpoints-schema.md` → "Outcomes".
 
 This repository follows the organisation-wide policies of `netresearch`:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): roles, how changes are decided and disputes resolved, and who controls access to sensitive resources.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): the maintenance work planned and excluded for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which vulnerability, licence and static-analysis findings block a change, the deadlines for the others, and how exceptions are recorded.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): where CI secrets are stored, who can access them, and when they are rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): the accounts with admin, maintain and write access to this repository.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): roles, how changes are decided and disputes resolved, and who controls access to sensitive resources.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): the maintenance work planned and excluded for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which vulnerability, licence and static-analysis findings block a change, the deadlines for the others, and how exceptions are recorded.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): where CI secrets are stored, who can access them, and when they are rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): the accounts with admin, maintain and write access to this repository.
 
 Checks that run on every pull request to `main`:
 
@@ -226,7 +226,7 @@ Checks that run on every pull request to `main`:
 - CI (`.github/workflows/ci.yml`): shell syntax of the checkpoint runner, required fields of the template checkpoint file, SKILL.md body size.
 - Skill Tests (`.github/workflows/tests.yml`): runs every `tests/*.sh`.
 - Harness Verification (`.github/workflows/harness-verify.yml`): AGENTS.md presence, size and references.
-- Security (`.github/workflows/security.yml`): Betterleaks secret scanning, zizmor workflow analysis, dependency review, and `composer audit` with an Opengrep SAST scan (which findings fail the check is set by the [organisation rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast)).
+- Security (`.github/workflows/security.yml`): Betterleaks secret scanning, zizmor workflow analysis, dependency review, and `composer audit` with an Opengrep SAST scan (which findings fail the check is set by the [organisation rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast)).
 - Template Drift (`.github/workflows/check-template-drift.yml`): the files managed by the `skill` template in `netresearch/.github` match it, except the ones listed in `.github/template.yaml`.
 - Labeler (`.github/workflows/labeler.yml`) and Auto-merge dependency PRs (`.github/workflows/auto-merge-deps.yml`, which acts only on Renovate and Dependabot pull requests).
 - CodeQL (the `codeql` job of `.github/workflows/security.yml`): analyses the GitHub Actions workflows.

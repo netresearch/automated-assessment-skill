@@ -5,7 +5,7 @@
 
 ## Overview
 
-The **automated-assessment** skill provides systematic project compliance assessment against all installed Netresearch skills. It uses scripted verification (mechanical checks) and domain-batched LLM review to ensure no requirement is missed.
+The **automated-assessment** skill provides systematic project compliance assessment against all installed Lufox skills. It uses scripted verification (mechanical checks) and domain-batched LLM review to ensure no requirement is missed.
 
 ## Key Files
 

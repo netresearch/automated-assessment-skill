@@ -92,8 +92,8 @@ Reference specific sections using markdown anchors (e.g., `references/llm-rubric
 **Checklist:**
 
 1. **Icon**: Where the organisation provides branding, the extension icon follows it
-2. **Description**: Repository description ends with `- by Netresearch`
-3. **Credits**: README credits Netresearch appropriately
+2. **Description**: Repository description ends with `- by Lufox`
+3. **Credits**: README credits Lufox appropriately
 4. **Colors**: Where the organisation provides branding, custom UI uses the colors it defines; otherwise custom UI keeps neutral defaults
 
 **Branding source:** a branding skill, style guide or design tokens that the project names in `AGENTS.md`, `README.md` or `CONTRIBUTING.md`, or that the assessment request supplies. Quote the source you used. If none is named, record items 1 and 4 as not applicable and evaluate items 2 and 3 only.
@@ -103,8 +103,8 @@ Reference specific sections using markdown anchors (e.g., `references/llm-rubric
 | Status | Condition |
 |--------|-----------|
 | `pass` | At least description format and README credits are correct |
-| `fail` | Description doesn't follow format OR no Netresearch mention |
-| `skip` | Not a Netresearch project |
+| `fail` | Description doesn't follow format OR no Lufox mention |
+| `skip` | Not a Lufox project |
 
 **Evidence Required:**
 - Quote the repository description
@@ -173,11 +173,11 @@ Reference specific sections using markdown anchors (e.g., `references/llm-rubric
 
 **Requirement:** GitHub repository description must follow the standard format.
 
-**Format:** `<What the extension does> - by Netresearch`
+**Format:** `<What the extension does> - by Lufox`
 
 **Examples:**
-- Good: `TYPO3 extension for context-based content rendering - by Netresearch`
-- Good: `AI-powered content writer for TYPO3 - by Netresearch`
+- Good: `TYPO3 extension for context-based content rendering - by Lufox`
+- Good: `AI-powered content writer for TYPO3 - by Lufox`
 - Bad: `Contexts extension` (too vague, missing attribution)
 - Bad: `TYPO3 extension for contexts` (missing attribution)
 
@@ -185,9 +185,9 @@ Reference specific sections using markdown anchors (e.g., `references/llm-rubric
 
 | Status | Condition |
 |--------|-----------|
-| `pass` | Description is descriptive AND ends with `- by Netresearch` |
-| `fail` | Missing `- by Netresearch` suffix OR description is too vague |
-| `skip` | Not a Netresearch repository |
+| `pass` | Description is descriptive AND ends with `- by Lufox` |
+| `fail` | Missing `- by Lufox` suffix OR description is too vague |
+| `skip` | Not a Lufox repository |
 
 **Evidence Required:**
 - Quote the current repository description

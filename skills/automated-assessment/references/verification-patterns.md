@@ -133,7 +133,7 @@ does not create that obligation.
 
 For requested state exploration, use the Formal Model Checking skill when it is
 available and installed; its initial package is proposed in
-[formal-model-checking PR #1](https://github.com/netresearch/formal-model-checking-skill/pull/1).
+[formal-model-checking PR #1](https://github.com/lufox-digital/formal-model-checking-skill/pull/1).
 Otherwise use the project's own verifier or record the missing capability.
 Existing command/script checkpoints can run that verifier; the LLM review
 assesses its claimed scope and semantic witnesses. Its verdict is not a
@@ -143,7 +143,7 @@ For expressly required results, the consuming CI gate must reject missing,
 `skip` or `blocked` coverage as incomplete verification. Keep those statuses
 distinct from a confirmed product defect. Per-entry `require_pass` handling is
 proposed for agent-harness's `scripts/run-shipped-checkpoints.sh` in
-[agent-harness PR #112](https://github.com/netresearch/agent-harness-skill/pull/112).
+[agent-harness PR #112](https://github.com/lufox-digital/agent-harness-skill/pull/112).
 It requires that implementation to be merged and installed, or an explicitly
 selected checkout containing it. This assessment skill's `run-checkpoints.sh`
 does not consume `require_pass`; ordinary assessment semantics remain unchanged.

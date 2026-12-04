@@ -5,7 +5,7 @@
 
 ## System Overview
 
-The automated-assessment skill provides systematic project compliance verification against all installed Netresearch skills. It combines scripted mechanical checks with LLM-powered subjective reviews.
+The automated-assessment skill provides systematic project compliance verification against all installed Lufox skills. It combines scripted mechanical checks with LLM-powered subjective reviews.
 
 ## Components
 
@@ -49,7 +49,7 @@ Helper skill for creating new checkpoint definitions in other skill repos.
 
 ### Why the compact view emits one passing ID per line
 
-**Status** Accepted in [PR #161](https://github.com/netresearch/automated-assessment-skill/pull/161).
+**Status** Accepted in [PR #161](https://github.com/lufox-digital/automated-assessment-skill/pull/161).
 
 An earlier candidate put all passing IDs on one line. In two large, pass-heavy
 fixtures replayed twice, the full JSON yielded four exact final answers in four
@@ -65,7 +65,7 @@ including a held-out fixture with seven ID prefixes. Fresh input plus output
 across those attempts was 316,375 tokens for full JSON and 193,551 for the
 shipped view. These trials measured preselected views and follow-up calls.
 They did not pair the two compact layouts directly.
-[Trial results](https://github.com/netresearch/automated-assessment-skill/pull/161)
+[Trial results](https://github.com/lufox-digital/automated-assessment-skill/pull/161)
 and [benchmark](../benchmarks/compact-report.py).
 
 Revisit if a report consumer needs all passing IDs in a single line, or if a

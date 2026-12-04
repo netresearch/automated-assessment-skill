@@ -27,7 +27,7 @@ pasted command output.
 The `checkpoints.yaml` shipped with this template enforces this mechanically
 (CI-run recency, test-report freshness). The full pattern catalog lives in the
 automated-assessment skill's `references/verification-patterns.md`:
-https://github.com/netresearch/automated-assessment-skill/blob/main/skills/automated-assessment/references/verification-patterns.md
+https://github.com/lufox-digital/automated-assessment-skill/blob/main/skills/automated-assessment/references/verification-patterns.md
 
 ## Using Reference Documentation
 
@@ -61,4 +61,4 @@ To set up something, copy `assets/template.yaml` to your project.
 
 ---
 
-> **Contributing:** https://github.com/netresearch/my-skill-name
+> **Contributing:** https://github.com/lufox-digital/my-skill-name

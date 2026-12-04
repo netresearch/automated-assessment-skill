@@ -24,8 +24,8 @@
         ]
     },
     "support": {
-        "issues": "https://github.com/netresearch/automated-assessment-skill/issues",
-        "source": "https://github.com/netresearch/automated-assessment-skill",
-        "security": "https://github.com/netresearch/automated-assessment-skill/security"
+        "issues": "https://github.com/lufox-digital/automated-assessment-skill/issues",
+        "source": "https://github.com/lufox-digital/automated-assessment-skill",
+        "security": "https://github.com/lufox-digital/automated-assessment-skill/security"
     }
 }

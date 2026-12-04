@@ -228,5 +228,5 @@ When `/retro` proposes a `checkpoint` destination:
 - `references/checkpoints-schema.md` — Full YAML schema reference (authoritative; this doc only describes routing)
 - `references/checkpoint-workflow.md` — How the verifier runtime processes checkpoints
 - `references/verification-patterns.md` — Common verification patterns
-- [retro-skill destination-taxonomy](https://github.com/netresearch/retro-skill/blob/main/references/destination-taxonomy.md) — Where this fits in retro's 6 destinations
-- [retro-skill classification-heuristic](https://github.com/netresearch/retro-skill/blob/main/references/classification-heuristic.md) — Friction → checkpoint mapping
+- [retro-skill destination-taxonomy](https://github.com/lufox-digital/retro-skill/blob/main/references/destination-taxonomy.md) — Where this fits in retro's 6 destinations
+- [retro-skill classification-heuristic](https://github.com/lufox-digital/retro-skill/blob/main/references/classification-heuristic.md) — Friction → checkpoint mapping
