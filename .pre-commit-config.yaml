@@ -10,6 +10,7 @@
 # for the CI/Hook Parity Principle in full.
 #
 # Install once after clone: `pre-commit install --install-hooks`.
+# The local `ty` hook runs `uvx`, so install uv (https://docs.astral.sh/uv/) first.
 # Bypass (use sparingly): `git commit --no-verify`. If you need this often,
 # the hook is wrong — fix it; don't tolerate the bypass.
 
